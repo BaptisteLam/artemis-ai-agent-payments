@@ -1,37 +1,37 @@
 # Artemis
 
-**Vos agents paient. Vous gardez le dernier mot.**
+**Your agents pay. You keep the final say.**
 
-![Page d'accueil d'Artemis](docs/screenshot.png)
+![Artemis home page](docs/screenshot.png)
 
-Artemis est le **pare-feu financier et la preuve AI Act de vos agents IA**, sur la banque de votre choix. Un agent (Claude, ChatGPT, n8n, Make, votre code) demande une dépense ; Artemis applique vos règles (budgets, plafonds, marchands, garde-fous anti-injection), recueille une validation humaine signée par passkey, fait créer une carte virtuelle à usage unique **par votre banque**, puis rapproche, justifie et prouve chaque achat. Artemis ne détient jamais d'argent.
+Artemis is the **financial firewall and AI Act audit trail for your AI agents**, on top of the bank of your choice. An agent (Claude, ChatGPT, n8n, Make, your own code) requests a purchase. Artemis applies your rules (budgets, limits, merchants, anti-injection safeguards), collects a human approval signed with a passkey, has **your bank** issue a single-use virtual card, then reconciles and documents every purchase. Artemis never holds any money.
 
-- **Rails** : Sandbox (simulée) → Stripe Issuing → Revolut Business (sous accord écrit de Revolut) → Qonto en lecture, gel et rapprochement.
-- **Carte et PCI** : par défaut, le numéro de carte ne passe jamais par Artemis. L'agent reçoit un lien éphémère à usage unique qui affiche la carte depuis l'émetteur. La remise directe est une option avancée, désactivée par défaut.
-- **Pour les agences** : espaces clients, budgets et refacturation avec marge, rapports mensuels.
-- **Tarifs** : Sandbox 0 € · Builder 29 € · Team 99 € · Agences 249 € + 15 €/client actif · Business dès 690 € · dépassement 0,25 €/mandat.
+- **Payment rails**: Sandbox (simulated) → Stripe Issuing → Revolut Business (subject to Revolut's written agreement) → Qonto for read access, card freezing and reconciliation.
+- **Cards and PCI**: by default, card numbers never pass through Artemis. The agent receives a short-lived, single-use link that displays the card from the issuer. Direct delivery is an advanced option, off by default.
+- **For agencies**: client workspaces, budgets, rebilling with a margin, monthly reports.
+- **Pricing**: Sandbox €0 · Builder €29 · Team €99 · Agencies €249 + €15 per active client · Business from €690 · overage €0.25 per mandate.
 
-Mise en ligne : Cloudflare Workers, avec `scripts/deploy.sh`.
+Deployment: Cloudflare Workers, using `scripts/deploy.sh`.
 
 ## Structure
 
-| Dossier | Rôle |
+| Folder | Purpose |
 | --- | --- |
-| `apps/site` | Site marketing et documentation (Astro) |
-| `apps/app` | Application client PWA (React + Vite) |
-| `apps/api` | API REST, serveur MCP, webhooks, cron (Cloudflare Worker, Hono) |
-| `packages/shared` | Montants, erreurs, schémas, crypto, plans |
-| `packages/ui` | Design system Artemis (tokens, composants, logo) |
-| `packages/policy` | Moteur de règles |
-| `packages/connectors` | Connecteurs bancaires (Sandbox, Stripe, Qonto, Revolut) |
-| `packages/db` | Migrations Supabase |
+| `apps/site` | Marketing site and documentation (Astro) |
+| `apps/app` | Customer PWA (React + Vite) |
+| `apps/api` | REST API, MCP server, webhooks, cron (Cloudflare Worker, Hono) |
+| `packages/shared` | Amounts, errors, schemas, crypto, plans |
+| `packages/ui` | Artemis design system (tokens, components, logo) |
+| `packages/policy` | Rules engine |
+| `packages/connectors` | Bank connectors (Sandbox, Stripe, Qonto, Revolut) |
+| `packages/db` | Supabase migrations |
 
-## Commandes
+## Commands
 
 ```bash
 pnpm install
-pnpm test        # tests unitaires
+pnpm test        # unit tests
 pnpm typecheck
 pnpm build
-pnpm e2e         # parcours complet (Playwright)
+pnpm e2e         # full user journey (Playwright)
 ```
